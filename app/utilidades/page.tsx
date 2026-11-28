@@ -43,7 +43,7 @@ export default function UtilidadesPage() {
   const items =
     userProfile === "Chofer"
       ? []
-      : userProfile === "Coordinador"
+      : userProfile === "Coordinador" || userProfile === "Cliente"
         ? ALL_ITEMS.filter((it) => it.path !== "/administracion/estado-ordenes")
         : ALL_ITEMS
 

@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { useRouter } from "next/navigation"
 import { montserrat } from "@/lib/fonts"
 import { ModernHeader } from "@/components/modern-header"
 import { Clock, Home, Inbox, Package } from "lucide-react"
@@ -16,6 +17,7 @@ interface ChoferCierre {
 }
 
 export default function CierrePage() {
+  const router = useRouter()
   const [soloFlex, setSoloFlex] = useState<boolean>(false)
   const [choferes, setChoferes] = useState<ChoferCierre[]>([])
   const [loading, setLoading] = useState<boolean>(false)
@@ -23,6 +25,18 @@ export default function CierrePage() {
   const [visitaCerrada, setVisitaCerrada] = useState(false)
   const [tiempoEntrega, setTiempoEntrega] = useState("")
   const [entregaCerrada, setEntregaCerrada] = useState(false)
+
+  useEffect(() => {
+    const isAuthenticated = sessionStorage.getItem("isAuthenticated")
+    const userProfile = sessionStorage.getItem("userProfile")
+    if (!isAuthenticated) {
+      router.push("/")
+      return
+    }
+    if (userProfile === "Cliente") {
+      router.push("/pedidos")
+    }
+  }, [router])
 
   useEffect(() => {
     loadChoferes()

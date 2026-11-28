@@ -77,9 +77,7 @@ export function Sidebar() {
     if (!userProfile) return allMenuItems
 
     if (userProfile === "Cliente") {
-      return allMenuItems.filter(
-        (item) => item.label !== "Configuración" && item.label !== "Administración"
-      )
+      return allMenuItems.filter((item) => item.label === "Pedidos")
     }
 
     return allMenuItems

@@ -196,7 +196,7 @@ export function UserProfile({ variant = "default" }: UserProfileProps) {
               <MapPinned className="mt-0.5 h-4 w-4 shrink-0 text-gray-500" />
               <span className="min-w-0 flex-1 leading-snug">Cotizá un viaje</span>
             </button>
-            {userInfo.perfil !== "Coordinador" && (
+            {userInfo.perfil !== "Coordinador" && userInfo.perfil !== "Cliente" && (
               <button
                 type="button"
                 onClick={() => {

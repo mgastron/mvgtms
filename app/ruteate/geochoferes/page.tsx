@@ -41,8 +41,13 @@ export default function GeochoferesPage() {
   useEffect(() => {
     setDeposito(getTenantDepot())
     const isAuthenticated = sessionStorage.getItem("isAuthenticated")
+    const userProfile = sessionStorage.getItem("userProfile")
     if (!isAuthenticated) {
       router.push("/")
+      return
+    }
+    if (userProfile === "Cliente") {
+      router.push("/pedidos")
     }
   }, [router])
 

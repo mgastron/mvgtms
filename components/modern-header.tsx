@@ -95,6 +95,10 @@ export function ModernHeader() {
 
   const getFilteredMenuItems = () => {
     if (userProfile === "Chofer") return allMenuItems.filter((item) => item.label !== "Repartidores")
+    // Vendedor (perfil Cliente): solo Pedidos — sin Configuración / Administración / Repartidores
+    if (userProfile === "Cliente") {
+      return allMenuItems.filter((item) => item.label === "Pedidos")
+    }
     if (userProfile === "Coordinador") {
       return allMenuItems.map((item) => {
         if (!item.hasSubmenu || !item.submenu) return item
