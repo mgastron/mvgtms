@@ -112,6 +112,8 @@ export function ModernHeader() {
   }
 
   const menuItems = getFilteredMenuItems()
+  // Si solo hay una sección (ej. vendedor → Pedidos), no mostrar el ítem suelto en la barra azul
+  const showMainNav = userProfile !== "Chofer" && menuItems.length > 1
 
   const getActiveItem = () => {
     if (pathname?.includes("/configuracion/usuarios")) return "Usuarios"
@@ -176,7 +178,7 @@ export function ModernHeader() {
               <BrandLockup tenant={tenant} variant="header" />
             </button>
 
-            {userProfile !== "Chofer" && (
+            {showMainNav && (
               <nav className="hidden md:flex items-center gap-3">
                 {menuItems.map((item) => {
                   const isActive = item.hasSubmenu ? activeMainItem === item.label : activeItem === item.label
