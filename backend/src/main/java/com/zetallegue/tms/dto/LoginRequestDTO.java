@@ -11,5 +11,7 @@ public class LoginRequestDTO {
     private String usuario;
     private String contraseña;
     private String organizacionSlug;
+    /** "WEB" (default) o "APP". Solo APP bloquea login de vendedores. */
+    private String origen;
 }
 

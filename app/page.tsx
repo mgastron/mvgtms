@@ -57,13 +57,28 @@ export default function LoginPage() {
       const response = await fetch(`${apiBaseUrl}/usuarios/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ usuario: username, contraseña: password, organizacionSlug: tenant.slug }),
+        body: JSON.stringify({
+          usuario: username,
+          contraseña: password,
+          organizacionSlug: tenant.slug,
+          origen: "WEB",
+        }),
       })
       if (response.ok) {
         const data = await response.json()
         if (data.success && data.usuario) {
           const userProfile = persistSession(data.usuario)
-          router.push(userProfile === "Chofer" ? "/repartidor" : "/configuracion/vendedores")
+          if (userProfile === "Chofer") {
+            router.push("/repartidor")
+          } else if (userProfile === "Cliente") {
+            router.push("/pedidos")
+          } else {
+            router.push("/configuracion/vendedores")
+          }
+          return
+        }
+        if (data?.message) {
+          setError(data.message)
           return
         }
       }

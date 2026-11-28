@@ -51,9 +51,11 @@ public class UsuarioService {
             return new LoginResponseDTO(false, "Usuario bloqueado", null, null);
         }
 
-        // Validar que usuarios tipo "Cliente" no puedan usar la app móvil
-        if ("Cliente".equals(usuario.getPerfil())) {
-            return new LoginResponseDTO(false, "Los usuarios tipo Cliente deben iniciar sesión a través de la web", null, null);
+        // Los vendedores (perfil Cliente) entran por la web. La app móvil es solo para repartidores.
+        boolean desdeAppMovil = loginRequest.getOrigen() != null
+                && "APP".equalsIgnoreCase(loginRequest.getOrigen().trim());
+        if (desdeAppMovil && "Cliente".equals(usuario.getPerfil())) {
+            return new LoginResponseDTO(false, "Los usuarios tipo Vendedor deben iniciar sesión a través de la web", null, null);
         }
 
         UsuarioDTO usuarioDTO = toDTO(usuario);
