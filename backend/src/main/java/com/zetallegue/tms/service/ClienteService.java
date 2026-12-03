@@ -426,37 +426,21 @@ public class ClienteService {
         // Para Argentina, usar auth.mercadolibre.com.ar
         String baseAuthUrl = "https://auth.mercadolibre.com.ar/authorization";
         
-        // Scopes necesarios para Flex
-        // IMPORTANTE: Estos scopes deben coincidir con los permisos activados en el panel de desarrolladores
+        // OAuth scopes válidos según ML: solo offline_access, read y write.
+        // Los permisos de negocio (ej. "Venta y envíos") se configuran en el panel
+        // y se otorgan con read/write; NO van como scopes en la URL (shipments/fulfillment
+        // son inválidos y ML responde "no podemos compartir" por seguridad).
         // Panel: https://developers.mercadolibre.com.ar/apps/{APP_ID}/edit
-        // Permisos necesarios:
-        // - "Venta y envíos de un producto" -> "Lectura y escritura" (para acceder a shipments y orders)
-        // - "Orders" -> "Orders_v2" y "Orders Feedback" deben estar activados
-        StringBuilder scopes = new StringBuilder();
-        scopes.append("offline_access"); // Para obtener refresh token
-        scopes.append(" read"); // Lectura básica
-        scopes.append(" write"); // Escritura
-        scopes.append(" shipments"); // Scope específico para shipments
-        if (fulfillment) {
-            scopes.append(" fulfillment"); // Fulfillment si está marcado
-        }
-        
-        String scopesString = scopes.toString().trim();
-        log.info("=== SCOPES SOLICITADOS EN URL DE AUTORIZACIÓN ===");
-        log.info("Scopes: {}", scopesString);
-        log.info("IMPORTANTE: Estos scopes deben coincidir con los permisos activados en el panel de desarrolladores");
-        log.info("Panel: https://developers.mercadolibre.com.ar/apps/{}/edit", clientId);
-        log.info("Permisos necesarios:");
-        log.info("  - 'Venta y envíos de un producto' -> 'Lectura y escritura'");
-        log.info("  - 'Orders' -> 'Orders_v2' y 'Orders Feedback' deben estar activados");
+        String scopesString = "offline_access read write";
+        log.info("Scopes OAuth ML: {} (fulfillment flag ignorado en URL: {})", scopesString, fulfillment);
         
         String authUrl = String.format(
             "%s?response_type=code&client_id=%s&redirect_uri=%s&state=%s&scope=%s",
             baseAuthUrl,
             clientId,
             java.net.URLEncoder.encode(redirectUri, java.nio.charset.StandardCharsets.UTF_8),
-            token,
-            scopesString
+            java.net.URLEncoder.encode(token, java.nio.charset.StandardCharsets.UTF_8),
+            java.net.URLEncoder.encode(scopesString, java.nio.charset.StandardCharsets.UTF_8)
         );
         
         return authUrl;
